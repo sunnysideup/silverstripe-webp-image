@@ -10,6 +10,7 @@ class FlysystemAssetStore extends SS_FlysystemAssetStore
      * @var mixed
      */
     public $webp_quality;
+
     private static $webp_default_quality = 80;
 
     public function __construct()
@@ -51,7 +52,7 @@ class FlysystemAssetStore extends SS_FlysystemAssetStore
         if (function_exists('imagewebp') && function_exists('imagecreatefromjpeg') && function_exists('imagecreatefrompng')) {
             $orgpath = './' . $this->getAsURL($filename, $hash, $variant);
 
-            list($width, $height, $type, $attr) = getimagesize($path);
+            [$width, $height, $type, $attr] = getimagesize($path);
 
             if (2 === $type) {
                 $img = imagecreatefromjpeg($path);
